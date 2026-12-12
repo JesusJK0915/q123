@@ -64,14 +64,16 @@ jobs:
           ls src/device/motorola/hawaiip/
           ls -lh src/device/motorola/hawaiip/prebuilt/
 
-      - name: Build recoveryimage
+      - name: Build bootimage (recovery-as-boot)
         working-directory: ${{ github.workspace }}/src
         env:
           JAVA_HOME: /usr/lib/jvm/java-11-openjdk-amd64
         run: |
           source build/envsetup.sh
           lunch twrp_hawaiip-eng
-          mka recoveryimage -j"$(nproc)" 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+          mka bootimage -j"$(nproc)" 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+          ls -lh out/target/product/hawaiip/*.img
+          cp out/target/product/hawaiip/boot.img out/target/product/hawaiip/recovery.img
           df -h
 
       - name: Upload recovery.img
