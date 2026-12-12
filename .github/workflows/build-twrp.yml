@@ -49,8 +49,9 @@ jobs:
           "$HOME/bin/repo" --version | head -3
 
       - name: Sync Android 12.1 TWRP source (shallow)
-        working-directory: ${{ github.workspace }}/src
         run: |
+          mkdir -p src
+          cd src
           "$HOME/bin/repo" init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
           "$HOME/bin/repo" sync -c -j"$(nproc)" --no-tags --force-sync
           df -h
