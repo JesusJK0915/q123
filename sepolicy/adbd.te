@@ -2,5 +2,5 @@
 # (see shell_service.cpp __ANDROID_RECOVERY__ path). The platform
 # recovery_only() rules are not compiled into this recovery policy,
 # so declare them here for the hawaiip recovery build.
-type_transition adbd rootfs process shell;
+type_transition adbd rootfs:process shell;
 allow adbd shell:process dyntransition;
